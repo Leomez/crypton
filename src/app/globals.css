@@ -1,26 +1,77 @@
 @import "tailwindcss";
 
+/* Tema base - claro */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-bg: #ffffff; 
+  --color-text: #1f2937; 
+  --color-primary: #16a34a;
+  --color-secondary: #f3f4f6;
+  --color-navbar: #f8fafc; /* Color del navbar */
+  --color-image-bg: #f3f4f6; /* Color de fondo de las imágenes */
+  --color-card-bg: #f9fafb; /* Color de fondo de las tarjetas */
+  --color-input-bg: #f3f4f6; /* Color de fondo de los inputs */
+  --color-input-border: #d1d5db; /* Color del borde de los inputs */
+  --color-input-text: #1f2937; /* Color del texto de los inputs */
+  --color-button-bg: #16a34a; /* Color de fondo de los botones */
+  --color-button-text: #ffffff; /* Color del texto de los botones */
+  --color-button-hover-bg: #15803d; /* Color de fondo de los botones al pasar el ratón */
+  --color-button-hover-text: #ffffff; /* Color del texto de los botones al pasar el ratón */
+  --color-link: #2563eb; /* Color de los enlaces */
+  --color-link-hover: #1d4ed8; /* Color de los enlaces al pasar el ratón */
+  --color-error: #dc2626; /* Color de error */
+  --color-success: #16a34a; /* Color de éxito */
+  --color-warning: #f59e0b; /* Color de advertencia */
+  --color-info: #2563eb; /* Color de información */
+  --color-shadow: rgba(0, 0, 0, 0.1); /* Sombra de los elementos */
+  --color-border: #e5e7eb; /* Color del borde de los elementos */
+  --color-navbar-shadow: rgba(0, 0, 0, 0.1); /* Sombra del navbar */
+  --color-card-shadow: rgba(0, 0, 0, 0.05); /* Sombra de las tarjetas */
+  --color-input-shadow: rgba(0, 0, 0, 0.1); /* Sombra de los inputs */
+  --color-button-shadow: rgba(0, 0, 0, 0.1); /* Sombra de los botones */
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Tema oscuro */
+.dark {
+  --color-bg: #0f172a; 
+  --color-text: #f8fafc; 
+  --color-primary: #22c55e;
+  --color-secondary: #1e293b;
+  --color-navbar: #1e293b; /* Color del navbar oscuro */
+  --color-image-bg: #1e293b; /* Color de fondo de las imágenes */
+  --color-card-bg: #1e293b; /* Color de fondo de las tarjetas */
+  --color-input-bg: #1e393f; /* Color de fondo de los inputs */
+  --color-input-border: #334155; /* Color del borde de los inputs */
+  --color-input-text: #f8fafc; /* Color del texto de los inputs */
+  --color-button-bg: #22c55e; /* Color de fondo de los botones */
+  --color-button-text: #ffffff; /* Color del texto de los botones */
+  --color-button-hover-bg: #16a34a; /* Color de fondo de los botones al pasar el ratón */
+  --color-button-hover-text: #ffffff; /* Color del texto de los botones al pasar el ratón */
+  --color-link: #60a5fa; /* Color de los enlaces */
+  --color-link-hover: #3b82f6; /* Color de los enlaces al pasar el ratón */
+  --color-error: #f87171; /* Color de error */
+  --color-success: #22c55e; /* Color de éxito */
+  --color-warning: #facc15; /* Color de advertencia */
+  --color-info: #60a5fa; /* Color de información */
+  --color-shadow: rgba(0, 0, 0, 0.2); /* Sombra de los elementos */
+  --color-border: #334155; /* Color del borde de los elementos */
+  --color-navbar-shadow: rgba(0, 0, 0, 0.2); /* Sombra del navbar oscuro */
+  --color-card-shadow: rgba(0, 0, 0, 0.1); /* Sombra de las tarjetas */
+  --color-input-shadow: rgba(0, 0, 0, 0.2); /* Sombra de los inputs */
+  --color-button-shadow: rgba(0, 0, 0, 0.2); /* Sombra de los botones */
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+
+html {
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+
+/* Estilos globales del body usando las variables definidas */
+ body {
+  @apply bg-[var(--color-bg)] text-[var(--color-text)] transition-colors duration-300 font-sans;
+  font-family: Arial, Helvetica, sans-serif;  
+  } 
+  
+  /* src/styles/globals.css */
+
+
